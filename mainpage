@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Student Study Planner</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+/* ======================
+   RESPONSIVE DESIGN
+====================== */
+
+@media (max-width: 1024px){
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+}
+
+/* ======================
+   MOBILE
+====================== */
+
+@media (max-width: 768px){
+
+    body{
+        flex-direction:column;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+        width:100%;
+        padding:15px;
+    }
+
+    .sidebar h1{
+        text-align:center;
+        margin-bottom:15px;
+        font-size:24px;
+    }
+
+    .sidebar ul{
+        display:flex;
+        overflow-x:auto;
+        gap:10px;
+        padding-bottom:10px;
+    }
+
+    .sidebar li{
+        white-space:nowrap;
+        margin-bottom:0;
+        min-width:max-content;
+        padding:10px 16px;
+    }
+
+    /* MAIN */
+
+    .main{
+        padding:12px;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+        gap:15px;
+    }
+
+    /* CARDS */
+
+    .card{
+        padding:15px;
+        border-radius:14px;
+    }
+
+    .card h2{
+        font-size:20px;
+    }
+
+    /* TASK INPUT */
+
+    .task-input{
+        flex-direction:column;
+    }
+
+    .task-input input,
+    .task-input button{
+        width:100%;
+    }
+
+    /* QUERY */
+
+    .query-box{
+        flex-direction:column;
+    }
+
+    .query-box input,
+    .query-box button{
+        width:100%;
+    }
+
+    /* TIMER */
+
+    .timer-display{
+        font-size:42px;
+    }
+
+    .timer-controls{
+        flex-direction:column;
+    }
+
+    .timer-controls button{
+        width:100%;
+    }
+
+    /* LIBRARY */
+
+    .library-controls{
+        flex-direction:column;
+    }
+
+    .library-controls button,
+    .library-controls input{
+        width:100%;
+    }
+
+    /* CGPA */
+
+    .cgpa-box input,
+    .cgpa-box button{
+        width:100%;
+    }
+
+    /* CALENDAR */
+
+    .calendar-grid{
+        gap:5px;
+    }
+
+    .day{
+        height:55px;
+        font-size:14px;
+        padding:5px;
+    }
+
+    .day-name{
+        font-size:12px;
+    }
+
+}
+
+/* ======================
+   SMALL PHONES
+====================== */
+
+@media (max-width: 480px){
+
+    .sidebar h1{
+        font-size:20px;
+    }
+
+    .card{
+        padding:12px;
+    }
+
+    .timer-display{
+        font-size:34px;
+    }
+
+    .day{
+        height:45px;
+        font-size:12px;
+    }
+
+    .card h2{
+        font-size:18px;
+    }
+
+    button{
+        font-size:14px;
+    }
+
+    input{
+        font-size:14px;
+    }
+
+}
+}
+
+body{
+    background:#eceff3;
+    display:flex;
+    min-height:100vh;
+}
+
+/* ======================
+   SIDEBAR
+====================== */
+
+.sidebar{
+    width:240px;
+    background:#1f2937;
+    color:white;
+    padding:20px;
+}
+
+.sidebar h1{
+    margin-bottom:30px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:14px;
+    margin-bottom:10px;
+    background:#374151;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+/* ======================
+   MAIN
+====================== */
+
+.main{
+    flex:1;
+    padding:20px;
+}
+
+.dashboard{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+}
+
+/* ======================
+   CARD
+====================== */
+
+.card{
+    background:white;
+    border-radius:16px;
+    padding:20px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.card h2{
+    margin-bottom:15px;
+}
+
+/* ======================
+   CALENDAR
+====================== */
+
+.calendar-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:15px;
+}
+
+.calendar-grid{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:8px;
+}
+
+.day-name{
+    text-align:center;
+    font-weight:bold;
+}
+
+.day{
+    background:#f3f4f6;
+    height:70px;
+    border-radius:10px;
+    display:flex;
+    align-items:flex-start;
+    justify-content:flex-start;
+    padding:8px;
+    cursor:pointer;
+}
+
+.day:hover{
+    background:#dbeafe;
+}
+
+/* ======================
+   TASKS
+====================== */
+
+.task-input{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.task-input input{
+    flex:1;
+    padding:10px;
+}
+
+.task-input button{
+    padding:10px 14px;
+}
+
+.task-list li{
+    background:#f3f4f6;
+    margin-bottom:10px;
+    padding:10px;
+    border-radius:10px;
+    display:flex;
+    justify-content:space-between;
+}
+
+/* ======================
+   TIMER
+====================== */
+
+.timer-display{
+    font-size:52px;
+    text-align:center;
+    margin:20px 0;
+}
+
+.timer-controls{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+}
+
+.timer-controls button{
+    padding:10px 14px;
+}
+
+/* ======================
+   LIBRARY
+====================== */
+
+.library-controls{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+    flex-wrap:wrap;
+}
+
+.library-controls button{
+    padding:10px;
+}
+
+.library-list li{
+    background:#f3f4f6;
+    margin-bottom:10px;
+    padding:10px;
+    border-radius:10px;
+}
+
+/* ======================
+   CGPA
+====================== */
+
+.cgpa-box{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+.cgpa-box input{
+    padding:10px;
+}
+
+.cgpa-box button{
+    padding:10px;
+}
+
+.cgpa-result{
+    font-size:24px;
+    margin-top:10px;
+}
+
+/* ======================
+   QUERY SECTION
+====================== */
+
+.query-box{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.query-box input{
+    flex:1;
+    padding:10px;
+}
+
+.query-results{
+    background:#f3f4f6;
+    padding:10px;
+    border-radius:10px;
+    min-height:80px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h1>Study Planner</h1>
+
+    <ul>
+        <li>Dashboard</li>
+        <li>Calendar</li>
+        <li>Tasks</li>
+        <li>Pomodoro</li>
+        <li>Library</li>
+        <li>CGPA</li>
+    </ul>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="dashboard">
+
+    <!-- CALENDAR -->
+
+    <div class="card">
+
+        <h2>Calendar</h2>
+
+        <div class="calendar-header">
+            <button>&lt;</button>
+            <h3>May 2026</h3>
+            <button>&gt;</button>
+        </div>
+
+        <div class="calendar-grid">
+
+            <div class="day-name">Sun</div>
+            <div class="day-name">Mon</div>
+            <div class="day-name">Tue</div>
+            <div class="day-name">Wed</div>
+            <div class="day-name">Thu</div>
+            <div class="day-name">Fri</div>
+            <div class="day-name">Sat</div>
+
+            <!-- SAMPLE DAYS -->
+
+            <div class="day">1</div>
+            <div class="day">2</div>
+            <div class="day">3</div>
+            <div class="day">4</div>
+            <div class="day">5</div>
+            <div class="day">6</div>
+            <div class="day">7</div>
+
+            <div class="day">8</div>
+            <div class="day">9</div>
+            <div class="day">10</div>
+            <div class="day">11</div>
+            <div class="day">12</div>
+            <div class="day">13</div>
+            <div class="day">14</div>
+
+            <div class="day">15</div>
+            <div class="day">16</div>
+            <div class="day">17</div>
+            <div class="day">18</div>
+            <div class="day">19</div>
+            <div class="day">20</div>
+            <div class="day">21</div>
+
+            <div class="day">22</div>
+            <div class="day">23</div>
+            <div class="day">24</div>
+            <div class="day">25</div>
+            <div class="day">26</div>
+            <div class="day">27</div>
+            <div class="day">28</div>
+
+            <div class="day">29</div>
+            <div class="day">30</div>
+            <div class="day">31</div>
+
+        </div>
+
+    </div>
+
+    <!-- TASKS -->
+
+    <div class="card">
+
+        <h2>Tasks</h2>
+
+        <div class="task-input">
+
+            <input type="text" id="taskInput" placeholder="Add task">
+
+            <button onclick="addTask()">Add</button>
+
+        </div>
+
+        <ul id="taskList" class="task-list"></ul>
+
+    </div>
+
+    <!-- POMODORO -->
+
+    <div class="card">
+
+        <h2>Pomodoro Timer</h2>
+
+        <div class="timer-display" id="timer">
+            25:00
+        </div>
+
+        <div class="timer-controls">
+
+            <button onclick="setTimer(25)">25 Min Study</button>
+            <button onclick="setTimer(5)">5 Min Break</button>
+            <button onclick="setTimer(10)">10 Min Break</button>
+            <button onclick="startTimer()">Start</button>
+            <button onclick="pauseTimer()">Pause</button>
+            <button onclick="resetTimer()">Reset</button>
+
+        </div>
+
+    </div>
+
+    <!-- STUDY LIBRARY -->
+
+    <div class="card">
+
+        <h2>Study Library</h2>
+
+        <div class="library-controls">
+
+            <input type="file" id="fileInput">
+
+            <button onclick="saveFile()">Save Local</button>
+
+            <button onclick="exportLibrary()">Export</button>
+
+            <button onclick="document.getElementById('importInput').click()">
+                Import
+            </button>
+
+            <input type="file" id="importInput" hidden>
+
+        </div>
+
+        <ul id="libraryList" class="library-list"></ul>
+
+    </div>
+
+    <!-- CGPA -->
+
+    <div class="card">
+
+        <h2>CGPA Calculator</h2>
+
+        <div class="cgpa-box">
+
+            <input type="number" id="currentCgpa" placeholder="Current CGPA">
+
+            <input type="number" id="semesterGpa" placeholder="Semester GPA">
+
+            <input type="number" id="totalCredits" placeholder="Total Credits">
+
+            <button onclick="calculateCGPA()">
+                Calculate
+            </button>
+
+            <div class="cgpa-result" id="cgpaResult">
+                CGPA: --
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QUERY -->
+
+    <div class="card">
+
+        <h2>Search / Query</h2>
+
+        <div class="query-box">
+
+            <input type="text" id="queryInput" placeholder="Search library or tasks">
+
+            <button onclick="runQuery()">Search</button>
+
+        </div>
+
+        <div class="query-results" id="queryResults">
+
+            Results will appear here.
+
+        </div>
+
+    </div>
+
+</div>
+</div>
+
+<script>
+
+/* ======================
+   TASKS
+====================== */
+
+function addTask(){
+
+    const input = document.getElementById("taskInput");
+    const taskList = document.getElementById("taskList");
+
+    if(input.value.trim() === "") return;
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        ${input.value}
+        <button onclick="this.parentElement.remove()">
+            Delete
+        </button>
+    `;
+
+    taskList.appendChild(li);
+
+    input.value = "";
+}
+
+/* ======================
+   TIMER
+====================== */
+
+let timer;
+let timeLeft = 25 * 60;
+
+function updateTimer(){
+
+    let minutes = Math.floor(timeLeft / 60);
+    let seconds = timeLeft % 60;
+
+    seconds = seconds < 10 ? "0" + seconds : seconds;
+
+    document.getElementById("timer").innerText =
+        `${minutes}:${seconds}`;
+}
+
+function setTimer(minutes){
+
+    clearInterval(timer);
+
+    timeLeft = minutes * 60;
+
+    updateTimer();
+}
+
+function startTimer(){
+
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+
+        if(timeLeft > 0){
+
+            timeLeft--;
+
+            updateTimer();
+
+        }
+
+    },1000);
+}
+
+function pauseTimer(){
+
+    clearInterval(timer);
+}
+
+function resetTimer(){
+
+    clearInterval(timer);
+
+    timeLeft = 25 * 60;
+
+    updateTimer();
+}
+
+/* ======================
+   LIBRARY LOCAL STORAGE
+====================== */
+
+let library = [];
+
+function saveFile(){
+
+    const fileInput =
+        document.getElementById("fileInput");
+
+    const file = fileInput.files[0];
+
+    if(!file) return;
+
+    library.push(file.name);
+
+    localStorage.setItem(
+        "studyLibrary",
+        JSON.stringify(library)
+    );
+
+    displayLibrary();
+}
+
+function displayLibrary(){
+
+    const libraryList =
+        document.getElementById("libraryList");
+
+    libraryList.innerHTML = "";
+
+    library.forEach(file => {
+
+        let li = document.createElement("li");
+
+        li.textContent = file;
+
+        libraryList.appendChild(li);
+
+    });
+}
+
+window.onload = function(){
+
+    const stored =
+        localStorage.getItem("studyLibrary");
+
+    if(stored){
+
+        library = JSON.parse(stored);
+
+        displayLibrary();
+    }
+}
+
+/* ======================
+   EXPORT / IMPORT
+====================== */
+
+function exportLibrary(){
+
+    const data =
+        JSON.stringify(library);
+
+    const blob =
+        new Blob([data], {type:"application/json"});
+
+    const a =
+        document.createElement("a");
+
+    a.href = URL.createObjectURL(blob);
+
+    a.download = "studyLibrary.json";
+
+    a.click();
+}
+
+document.getElementById("importInput")
+.addEventListener("change", function(){
+
+    const file = this.files[0];
+
+    const reader = new FileReader();
+
+    reader.onload = function(e){
+
+        library = JSON.parse(e.target.result);
+
+        localStorage.setItem(
+            "studyLibrary",
+            JSON.stringify(library)
+        );
+
+        displayLibrary();
+    }
+
+    reader.readAsText(file);
+});
+
+/* ======================
+   CGPA
+====================== */
+
+function calculateCGPA(){
+
+    let current =
+        parseFloat(document.getElementById("currentCgpa").value);
+
+    let semester =
+        parseFloat(document.getElementById("semesterGpa").value);
+
+    let credits =
+        parseFloat(document.getElementById("totalCredits").value);
+
+    let cgpa =
+        ((current * credits) + semester)
+        / (credits + 1);
+
+    document.getElementById("cgpaResult")
+    .innerText = "CGPA: " + cgpa.toFixed(2);
+}
+
+/* ======================
+   QUERY SEARCH
+====================== */
+
+function runQuery(){
+
+    const query =
+        document.getElementById("queryInput")
+        .value.toLowerCase();
+
+    const results =
+        document.getElementById("queryResults");
+
+    let taskItems =
+        Array.from(document.querySelectorAll("#taskList li"))
+        .map(li => li.innerText);
+
+    let allData = [...library, ...taskItems];
+
+    let filtered =
+        allData.filter(item =>
+            item.toLowerCase().includes(query)
+        );
+
+    results.innerHTML =
+        filtered.length > 0
+        ? filtered.join("<br>")
+        : "No results found.";
+}
+
+</script>
+
+</body>
+</html>
